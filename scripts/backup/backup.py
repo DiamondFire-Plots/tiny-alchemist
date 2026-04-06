@@ -8,8 +8,10 @@ from PIL import Image
 
 LOG_PATH = r"C:\Users\User\AppData\Roaming\PrismLauncher\instances\DiamondFire 1.21.8\minecraft\logs\latest.log"
 IDENTIFIER = "Ԕ֐ļЕΚӰԾԾȒɁ"
+BACKUP_PREFIX = r"%backup%"
 OUTPUT_PATH = r"K:\Programming\GitHub\tiny-alchemist\scripts\backup\output"
-ATLAS_BLOCK_SIZE = 10
+ATLAS_BLOCK_SIZE = 32
+
 
 
 
@@ -210,10 +212,9 @@ def main():
     chat = [];
     with open(LOG_PATH, 'r', encoding='utf-8') as f:
         fr = f.readlines()
-        chat = [j[29:] for j in list(filter(lambda h: h.startswith("[Render thread/INFO]: [CHAT] "), [e[11:-1] for e in fr]))]
+        chat = [j[29+len(BACKUP_PREFIX):] for j in list(filter(lambda h: h.startswith(f"[Render thread/INFO]: [CHAT] {BACKUP_PREFIX}"), [e[11:-1] for e in fr]))]
         chatDates = [e[1:9] for e in fr]
         
-
     print(f"Read Log File, Chat Length: {len(chat)}")
     pointer = 0
     newpointer = 0;
